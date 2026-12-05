@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+quixbugs_repo/
+.env
+.pytest_cache/

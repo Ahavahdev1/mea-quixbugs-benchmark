@@ -1,0 +1,20 @@
+﻿name: "MEA Micro-Surgeon (Zero-LLM CI Repair)"
+description: "Diagnoses and proves deterministic AST fixes in <30ms with Zero-Leak Proof & Solana x402 unlock."
+inputs:
+  api_url:
+    description: "Endpoint do servidor MEA Micro-Surgeon"
+    required: true
+  target_file:
+    description: "Arquivo fonte Python alvo"
+    required: true
+  test_file:
+    description: "Arquivo de testes correspondente"
+    required: true
+runs:
+  using: "composite"
+  steps:
+    - name: Run MEA CI Client
+      shell: bash
+      run: python ${{ github.action_path }}/mea_ci_client.py "${{ inputs.target_file }}" "${{ inputs.test_file }}"
+      env:
+        MEA_API_URL: ${{ inputs.api_url }}
