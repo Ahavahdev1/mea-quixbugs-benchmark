@@ -14,7 +14,7 @@ import urllib.request
 from pathlib import Path
 
 # Substitua abaixo pela URL real do seu servidor no Render (ou passe via argumento)
-API_URL = sys.argv[1] if len(sys.argv) > 1 else os.getenv("MEA_API_URL", "https://SEU-APP-NO-RENDER.onrender.com").rstrip("/")
+API_URL = sys.argv[1] if len(sys.argv) > 1 else os.getenv("MEA_API_URL", "https://mea-coder-git-sol.onrender.com").rstrip("/")
 TX_SIG = sys.argv[2] if len(sys.argv) > 2 else os.getenv("MEA_TX_SIG", "")
 
 def post_json(url: str, payload: dict) -> tuple[int, dict]:
@@ -24,7 +24,7 @@ def post_json(url: str, payload: dict) -> tuple[int, dict]:
         headers={"Content-Type": "application/json", "User-Agent": "MEA-QuixBugs-Benchmark/1.0"}
     )
     try:
-        with urllib.request.urlopen(req, timeout=40) as r:
+        with urllib.request.urlopen(req, timeout=90) as r:
             return r.status, json.loads(r.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         return e.code, json.loads(e.read().decode("utf-8"))

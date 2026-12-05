@@ -75,6 +75,6 @@ Yaml
 - name: MEA Micro-Surgeon Auto-Repair
   uses: Ahavahdev1/mea-quixbugs-benchmark/action@main
   with:
-    api_url: "https://SEU-APP-NO-RENDER.onrender.com"
+    api_url: "https://mea-coder-git-sol.onrender.com"
     target_file: "path/to/broken_file.py"
     test_file: "path/to/test_file.py"             
