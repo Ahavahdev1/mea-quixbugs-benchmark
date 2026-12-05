@@ -66,6 +66,29 @@ Real projects rarely live in a single file. When `main.py` imported functions fr
 ```
 
 ---
+#### Running on a Real Existing Project on Your Machine
+`mea_heal.py` is a **100% standalone single-file CLI**. You don't need to move your project—you can run it on any real repository on your disk in two ways:
+
+**Option A — Point directly to your project paths from here:**
+```bash
+python mea_heal.py /path/to/your_project/billing.py /path/to/your_project/test_billing.py --extra /path/to/your_project/tax_utils.py
+```
+
+**Option B — Copy `mea_heal.py` straight into your project folder:**
+```bash
+# Copy the single-file CLI into your real repo
+cp mea_heal.py /path/to/your_project/
+cd /path/to/your_project/
+
+# Run it on your modules
+python mea_heal.py billing.py test_billing.py --extra tax_utils.py
+```
+
+> **Supported Real-Project Scope (Cloud Sandbox v1.2.1):**
+> * **Test format:** Standard Python `assert` statements or zero-argument `def test_*()` functions (e.g. `def test_discount(): assert ...`).
+> * **Dependencies:** Python standard library (`math`, `re`, `json`, `datetime`, `collections`, etc.), `numpy`, `pydantic`, `fastapi`, `httpx`, plus local sibling `.py` modules passed via `--extra`.
+> * **Isolation:** Tests should be pure unit tests (no live Postgres/Redis connections, as the sandbox cuts network access for security).
+> * **Safety Guarantee:** `mea_heal.py` verifies the `SHA-256` hash locally and always creates a `.bak` backup before modifying your original file.
 
 ### 3. Cascading Multi-Bug Surgery (`AST_MULTI` Hill-Climbing)
 We submitted an **81-line Python module containing 3 completely independent bugs** across three different functions (`>`, `-`, and `==`) broken by 4 unit test assertions. MEA automatically climbed the test-passing gradient (`0/4 -> 2/4 -> 3/4 -> 4/4`) in a single request:
