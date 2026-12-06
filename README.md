@@ -258,7 +258,7 @@ jobs:
 
       - name: Run MEA Micro-Surgeon
         if: steps.test_step.outcome == 'failure'
-        uses: Ahavahdev1/Mea_Coder_git_sol/action@main
+        uses: Ahavahdev1/mea-quixbugs-benchmark/action@main
         with:
           api_url: "https://mea-coder-git-sol.onrender.com"
           target_file: "app/main.py"
@@ -277,10 +277,10 @@ You only pay if MEA **proves 100% test pass** in the isolated sandbox:
 
 | Tier | Scope Criteria | Price (USDC) | Pix (Ref. Câmbio) | Credits Cost |
 | :--- | :--- | :--- | :--- | :--- |
-| **Micro-Fix** | $\le 80$ lines, single file | `$0.25` | R$ 1,50 | 1 crédito |
-| **Medium Module** | $81–300$ lines or sibling imports | `$1.00` | R$ 5,50 | 4 créditos |
-| **Large Module** | $301–1,000$ lines | `$2.50` | R$ 13,75 | 10 créditos |
-| **Monolith** | $> 1,000$ lines | `$5.00` | R$ 27,50 | 20 créditos |
+| **Micro-Fix** | <= 80 lines, single file | `$0.25` | R$ 1,50 | 1 crédito |
+| **Medium Module** | 81–300 lines or sibling imports | `$1.00` | R$ 5,50 | 4 créditos |
+| **Large Module** | 301–1,000 lines | `$2.50` | R$ 13,75 | 10 créditos |
+| **Monolith** | > 1,000 lines | `$5.00` | R$ 27,50 | 20 créditos |
 
 ### Prepaid Credit Packs (`mea topup`)
 | Pack | Price (BRL) | Price (USDC) | Credits Included | Cost per Micro-Fix |
@@ -293,7 +293,7 @@ You only pay if MEA **proves 100% test pass** in the isolated sandbox:
 
 ## 🔒 Security & Cryptographic Zero-Trust Guarantees
 
-1. **Commit-and-Reveal Protocol:** The engine returns commitment $C = \text{SHA-256}(\text{diff} \parallel \text{salt})$ under HTTP 402. The patch is only revealed after settlement. The client locally re-computes the hash before writing to disk.
+1. **Commit-and-Reveal Protocol:** The engine returns commitment `C = SHA-256(diff + salt)` under HTTP 402. The patch is only revealed after settlement. The client locally re-computes the hash before writing to disk.
 2. **Dual-Rail Anti-Replay Vault:** Both Solana `tx_signature` transactions and Mercado Pago Pix orders are recorded with atomic uniqueness constraints in PostgreSQL (Supabase) / SQLite WAL (`BEGIN IMMEDIATE`), ensuring zero duplicate claims.
 3. **Hardened Isolation Worker:** Untrusted user code executes in stripped subprocesses wrapped with **Bubblewrap** (`--unshare-all`, `--unshare-net`, read-only system mounts, RAM/CPU cgroups).
 4. **Fair Use & Stability Defense:** Guarded by a sliding window rate limiter (6 req/min per account/IP) and an internal concurrency semaphore limiting parallel AST surgeries to 4 concurrent slots with clean `HTTP 429 Retry-After` feedback.
