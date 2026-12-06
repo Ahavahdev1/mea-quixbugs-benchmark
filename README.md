@@ -293,22 +293,17 @@ jobs:
 ## 💳 Transparent Pricing & Credit Packs
 
 ### Pay-Per-Cure (HTTP 402 On-Demand)
+
 You only pay if MEA proves **100% test pass** in the isolated sandbox:
 
 | Tier | Scope Criteria | Price (USDC) | Pix (Ref. Câmbio) | Credits Cost |
 | :--- | :--- | :--- | :--- | :--- |
-| **Micro-Fix** | <= 80 lines, single file | $0.25 | R$ 1,50 | 1 crédito |
-| **Medium Module** | 81–300 lines or sibling imports | $1.00 | R$ 5,50 | 4 créditos |
+| **Micro-Fix** | <= 80 lines, single file (single cure) | $0.25 | R$ 1,50 | 1 crédito |
+| **Multi-Bug / Medium** | Combined `AST_MULTI` cascade or 81–300 lines | $0.50 – $1.00 | R$ 2,75 – R$ 5,50 | 2 – 4 créditos |
 | **Large Module** | 301–1,000 lines | $2.50 | R$ 13,75 | 10 créditos |
 | **Monolith** | > 1,000 lines | $5.00 | R$ 27,50 | 20 créditos |
 
-### Prepaid Credit Packs (`mea topup`)
-| Pack | Price (BRL) | Price (USDC) | Credits Included | Cost per Micro-Fix |
-| :--- | :--- | :--- | :--- | :--- |
-| **Starter** | R$ 15,00 | $2.73 | 30 créditos | R$ 0,50 |
-| **Pro** | R$ 45,00 | $8.18 | 100 créditos (Save 10%) | R$ 0,45 |
-| **Team** | R$ 120,00 | $21.82 | 320 créditos (Save 25%) | R$ 0,37 |
-
+> **Note:** Combined multi-bug repairs (`AST_MULTI`, chaining idiomatic + structural surgeries in a single cycle) scale proportionally to the number of applied cures (e.g., 2 credits / R$ 2,75 for a dual-stage repair on a small module).
 ---
 
 ## 🔒 Security & Cryptographic Zero-Trust Guarantees
