@@ -19,9 +19,10 @@ You don't need a credit card, crypto wallet, or Pix to test MEA on your machine.
 ### 1. Install the official CLI
 ```bash
 pip install git+https://github.com/Ahavahdev1/Mea_Coder_git_sol.git
+```
 
-2. Configure the production endpoint & claim your 3 free credits
-
+### 2. Configure the production endpoint & claim your 3 free credits
+```bash
 # Point to the official production cluster
 mea config --api-url https://mea-coder-git-sol.onrender.com
 
@@ -30,23 +31,18 @@ mea trial
 
 # Check your balance (shows 3 MEA credits)
 mea balance
+```
 
-3. Repair any Python module with failing tests
-
+### 3. Repair any Python module with failing tests
+```bash
 mea fix path/to/broken_module.py path/to/test_module.py
+```
+* MEA runs your local `pytest` to verify the failure.
+* Resolves sibling dependencies automatically via local AST analysis (`extra_files`).
+* Synthesizes and proves the patch in the cloud sandbox (<20 ms).
+* Debits 1 credit automatically and applies the cryptographically verified patch!
+* Creates a safety `.mea.bak` and re-runs `pytest` locally to confirm the fix.
 
-MEA runs your local pytest to verify the failure.
-Resolves sibling dependencies automatically via local AST analysis (extra_files).
-Synthesizes and proves the patch in the cloud sandbox (<20 ms).
-Debits 1 credit automatically and applies the cryptographically verified patch!
-Creates a safety .mea.bak and re-runs pytest locally to confirm the fix.
-
----
-
-### 👉 PARTE 2 de 4: Manual Completo da CLI (`mea --help`)
-*(Cole logo abaixo da Parte 1)*
-
-```markdown
 ---
 
 ## 💻 Complete CLI Reference & Command Manual (`mea --help`)
@@ -71,10 +67,14 @@ positional arguments:
 
 options:
   -h, --help            show this help message and exit
+```
 
-Command: mea fix
+---
+
+### Command: `mea fix`
 Diagnoses a broken Python target against its test suite, proves the fix in an isolated cloud sandbox, settles payment (via credits, trial, Pix, or Solana Pay), verifies cryptographic commitments, and patches the file in place.
 
+```text
 $ mea fix --help
 usage: mea fix [-h] [--pay {auto,credits,trial,pix,solana}] [--yes]
                [--no-backup] [--no-pytest] [--api-url API_URL]
@@ -93,10 +93,11 @@ options:
   --no-pytest           Pula a execucao local de pre e pos-validacao com pytest
   --api-url API_URL     Sobrescreve a URL da API MEA para esta execucao
   --api-key API_KEY     Sobrescreve a MEA_API_KEY para esta execucao
+```
 
-Real Terminal Execution Examples:
-
-# 1. Standard Interactive Fix (Prompts [0/1/2/3] for payment if no credits active):
+#### Real Terminal Execution Examples:
+```bash
+# 1. Standard Interactive Fix (Prompts for payment if no credits active):
 mea fix src/billing.py tests/test_billing.py
 
 # 2. Fully Automated (Debits credits, skips prompt, skips backup):
@@ -107,16 +108,31 @@ mea fix src/billing.py tests/test_billing.py --pay pix
 
 # 4. Explicit Solana on-demand fix:
 mea fix src/billing.py tests/test_billing.py --pay solana
+```
 
-Command: mea trial
-Claims 3 free welcome credits without entering any payment info. Binds an API key to your local ~/.mea/config.json.
+---
 
+### Command: `mea trial`
+Claims 3 free welcome credits without entering any payment info. Binds an API key to your local `~/.mea/config.json`. Anti-sybil protection enforces a 1-claim limit per client IP.
+
+```text
 $ mea trial --help
 usage: mea trial [-h] [--api-url API_URL]
+```
 
-Command: mea topup
-Purchases prepaid credit packs to eliminate per-fix friction. Renders a scannable ASCII QR Code in the terminal and polls the backend until payment confirmation is detected.
+```text
+$ mea trial
+[+] 3 creditos gratuitos ativados!
+[+] Sua MEA_API_KEY gratuita foi salva em `~/.mea/config.json`:
+    mea_live_e2394ea9b7da9d6c80b81456e91c1d9d907d9a37
+```
 
+---
+
+### Command: `mea topup`
+Purchases prepaid credit packs to eliminate per-fix friction. Renders a scannable **ASCII QR Code** in the terminal and polls the backend until payment confirmation is detected.
+
+```text
 $ mea topup --help
 usage: mea topup [-h] [--pack {starter,pro,team}] [--pay {pix,solana}]
                  [--api-url API_URL] [--api-key API_KEY]
@@ -129,9 +145,21 @@ options:
   --pay {pix,solana}    Metodo de pagamento (pix = Mercado Pago Orders API | solana = Solana Pay USDC)
   --api-url API_URL     Sobrescreve a URL da API MEA
   --api-key API_KEY     Chave existente para recarga (default: le do config local)
+```
 
-Command: mea balance, mea login & mea config
+```bash
+# Generates a Pix QR Code for the 30-credit Starter Pack:
+mea topup --pack starter --pay pix
 
+# Generates a Solana Pay QR Code for the 100-credit Pro Pack:
+mea topup --pack pro --pay solana
+```
+
+---
+
+### Command: `mea balance`, `mea login` & `mea config`
+
+```bash
 # Check credit balance and micro-repair capacity
 mea balance
 
@@ -140,14 +168,16 @@ mea login mea_live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 # Set default API target (cloud production or private self-hosted cluster):
 mea config --api-url https://mea-coder-git-sol.onrender.com
+```
 
-Configuration Precedence Hierarchy
-When executing commands, mea resolves parameters in this order:
-Explicit CLI Flags (e.g. --api-url http://..., --api-key mea_live_...)
-Environment Variables (MEA_API_URL, MEA_API_KEY)
-Local Config File (~/.mea/config.json)
-Hardcoded Fallbacks (http://127.0.0.1:8010)
+---
 
+### Configuration Precedence Hierarchy
+When executing commands, `mea` resolves parameters in this order:
+1. **Explicit CLI Flags** (e.g. `--api-url http://...`, `--api-key mea_live_...`)
+2. **Environment Variables** (`MEA_API_URL`, `MEA_API_KEY`)
+3. **Local Config File** (`~/.mea/config.json`)
+4. **Hardcoded Fallbacks** (`http://127.0.0.1:8010`)
 
 ---
 
@@ -164,8 +194,10 @@ We stress-tested MEA on the official MIT/UMass QuixBugs benchmark (50 open-sourc
 -------------------------------------------------------------------
 ⚡ TOTAL OPERATIONAL CYCLE TIME:                        28.65 ms!
 ===================================================================
+```
+
 Canonical Patch Generated (ground-truth 1-character boundary fix, zero hallucinations):
-Diff
+```diff
 --- find_first_in_sorted.py
 +++ find_first_in_sorted_fixed.py
 @@ -1,7 +1,7 @@
@@ -177,10 +209,15 @@ Diff
          mid = (lo + hi) // 2
          if x == arr[mid] and (mid == 0 or x != arr[mid - 1]):
              return mid
-Cascading Multi-Bug Surgery (AST_MULTI Gradient Descent)
-In an 81-line module with 3 independent bugs (>, -, and ==) failing 4 assertions, MEA climbed the passing gradient in a single operational cycle:
-Text
+```
+
+### Cascading Multi-Bug Surgery (`AST_MULTI` Gradient Descent)
+In an 81-line module with **3 independent bugs** (`>`, `-`, and `==`) failing 4 assertions, MEA climbed the passing gradient in a single operational cycle:
+```text
 HTTP: 402 | Engine: AST_MULTI | Fit: 4/4 PASSED | Repairs: L81: == -> != + distill + distill
+```
+
+---
 
 ## 🥊 Architecture Comparison
 
@@ -195,4 +232,86 @@ HTTP: 402 | Engine: AST_MULTI | Fit: 4/4 PASSED | Repairs: L81: == -> != + disti
 | **Sandbox Security** | Ephemeral cloud container | Unrestricted local runner | **Bubblewrap (`--unshare-net`) + settrace** |
 | **Monetization Protocol** | Monthly SaaS ($20–$500/mo) | Unmonetized / Academic | **HTTP 402 + Pix / Solana Pay** |
 
+---
 
+## 🤖 GitHub Actions Setup (CI/CD Auto-Repair)
+
+Add automated repair to your Pull Requests in `.github/workflows/mea-repair.yml`:
+
+```yaml
+name: MEA Auto-Repair
+on: [pull_request]
+
+jobs:
+  test-and-repair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Tests
+        id: test_step
+        continue-on-error: true
+        run: pytest -q
+
+      - name: Run MEA Micro-Surgeon
+        if: steps.test_step.outcome == 'failure'
+        uses: Ahavahdev1/Mea_Coder_git_sol/action@main
+        with:
+          api_url: "https://mea-coder-git-sol.onrender.com"
+          target_file: "app/main.py"
+          test_file: "tests/test_main.py"
+        env:
+          MEA_API_KEY: ${{ secrets.MEA_API_KEY }}
+          MEA_AUTO_UNLOCK: "1"
+```
+
+---
+
+## 💳 Transparent Pricing & Credit Packs
+
+### Pay-Per-Cure (HTTP 402 On-Demand)
+You only pay if MEA **proves 100% test pass** in the isolated sandbox:
+
+| Tier | Scope Criteria | Price (USDC) | Pix (Ref. Câmbio) | Credits Cost |
+| :--- | :--- | :--- | :--- | :--- |
+| **Micro-Fix** | $\le 80$ lines, single file | `$0.25` | R$ 1,50 | 1 crédito |
+| **Medium Module** | $81–300$ lines or sibling imports | `$1.00` | R$ 5,50 | 4 créditos |
+| **Large Module** | $301–1,000$ lines | `$2.50` | R$ 13,75 | 10 créditos |
+| **Monolith** | $> 1,000$ lines | `$5.00` | R$ 27,50 | 20 créditos |
+
+### Prepaid Credit Packs (`mea topup`)
+| Pack | Price (BRL) | Price (USDC) | Credits Included | Cost per Micro-Fix |
+| :--- | :--- | :--- | :--- | :--- |
+| **Starter** | **R$ 15,00** | `$2.73` | **30 créditos** | **R$ 0,50** |
+| **Pro** | **R$ 45,00** | `$8.18` | **100 créditos** *(Save 10%)* | **R$ 0,45** |
+| **Team** | **R$ 120,00** | `$21.82` | **320 créditos** *(Save 25%)* | **R$ 0,37** |
+
+---
+
+## 🔒 Security & Cryptographic Zero-Trust Guarantees
+
+1. **Commit-and-Reveal Protocol:** The engine returns commitment $C = \text{SHA-256}(\text{diff} \parallel \text{salt})$ under HTTP 402. The patch is only revealed after settlement. The client locally re-computes the hash before writing to disk.
+2. **Dual-Rail Anti-Replay Vault:** Both Solana `tx_signature` transactions and Mercado Pago Pix orders are recorded with atomic uniqueness constraints in PostgreSQL (Supabase) / SQLite WAL (`BEGIN IMMEDIATE`), ensuring zero duplicate claims.
+3. **Hardened Isolation Worker:** Untrusted user code executes in stripped subprocesses wrapped with **Bubblewrap** (`--unshare-all`, `--unshare-net`, read-only system mounts, RAM/CPU cgroups).
+4. **Fair Use & Stability Defense:** Guarded by a sliding window rate limiter (6 req/min per account/IP) and an internal concurrency semaphore limiting parallel AST surgeries to 4 concurrent slots with clean `HTTP 429 Retry-After` feedback.
+
+---
+
+## 🔬 Reproduce the MIT QuixBugs Benchmark Locally
+
+Want to inspect raw logs or run the test harness yourself?
+
+```bash
+git clone https://github.com/Ahavahdev1/mea-quixbugs-benchmark.git
+cd mea-quixbugs-benchmark
+python run_benchmark.py
+```
+
+---
+
+## 📄 License & Intellectual Property
+* **CLI & Benchmark Tools:** Open Source (MIT)
+* **MEA Sovereign Synthesis Engine & Q-RAG Core:** Proprietary & Patent-Pending.
