@@ -18,7 +18,7 @@ You don't need a credit card, crypto wallet, or Pix to test MEA on your machine.
 
 ### 1. Install the official CLI
 ```bash
-pip install git+https://github.com/Ahavahdev1/Mea_Coder_git_sol.git
+pip install git+https://github.com/Ahavahdev1/mea-quixbugs-benchmark.git
 ```
 
 ### 2. Configure the production endpoint & claim your 3 free credits
