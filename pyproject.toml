@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mea-micro-surgeon-cli"
+version = "1.3.0"
+description = "CLI e CI Client deterministico Zero-LLM com HTTP 402 (Solana USDC, Pix Mercado Pago e Creditos)"
+requires-python = ">=3.11"
+dependencies = [
+    "qrcode>=7.4",
+]
+
+[project.scripts]
+mea = "action.mea_ci_client:main"
+
+[tool.setuptools.packages.find]
+include = ["action*"]
