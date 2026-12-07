@@ -165,20 +165,18 @@ usage: mea topup [-h] [--pack {starter,pro,team}] [--pay {pix,solana}]
                  [--api-url API_URL] [--api-key API_KEY]
 
 options:
+  -h, --help            show this help message and exit
   --pack {starter,pro,team}
-                        starter: 30 creditos (R$ 15,00 / $2.73)
-                        pro:     100 creditos (R$ 45,00 / $8.18) [Save 10%]
-                        team:    320 creditos (R$ 120,00 / $21.82) [Save 25%]
-  --pay {pix,solana}    Metodo de pagamento (pix = Mercado Pago Orders API | solana = Solana Pay USDC)
-  --api-url API_URL     Sobrescreve a URL da API MEA
-  --api-key API_KEY     Chave existente para recarga (default: le do config local)
+  --pay {pix,solana}
+  --api-url API_URL
+  --api-key API_KEY
 ```
 
 ```bash
-# Generates a Pix QR Code for the Starter Pack
+# Generates a Pix QR Code for the 30-credit Starter Pack
 mea topup --pack starter --pay pix
 
-# Generates a Solana Pay QR Code for the Pro Pack
+# Generates a Solana Pay QR Code for the 100-credit Pro Pack
 mea topup --pack pro --pay solana
 ```
 
@@ -297,7 +295,7 @@ jobs:
 
 ### Pay-Per-Cure (HTTP 402 On-Demand)
 
-You only pay if MEA proves **100% test pass** in the isolated sandbox:
+You only pay if MEA proves **100% test pass** in the isolated sandbox (`1 credit = $0.25 USDC`):
 
 | Tier | Scope Criteria | Price (USDC) | Pix (Ref. Câmbio) | Credits Cost |
 | :--- | :--- | :--- | :--- | :--- |
@@ -306,7 +304,17 @@ You only pay if MEA proves **100% test pass** in the isolated sandbox:
 | **Large Module** | 301–1,000 lines | $2.50 | R$ 13,75 | 10 créditos |
 | **Monolith** | > 1,000 lines | $5.00 | R$ 27,50 | 20 créditos |
 
-> **Note:** Combined multi-bug repairs (`AST_MULTI`, chaining idiomatic + structural surgeries in a single cycle) scale proportionally to the number of applied cures (e.g., 2 credits / R$ 2,75 for a dual-stage repair on a small module). Prepaid packs via `mea topup` offer bulk rates below on-demand pricing.
+> **Note:** Combined multi-bug repairs (`AST_MULTI`, chaining idiomatic + structural surgeries in a single cycle) scale proportionally to the number of applied cures (e.g., 2 credits / R$ 2,75 for a dual-stage repair on a small module).
+
+### Prepaid Credit Packs (`mea topup`)
+
+Save up to **75%** compared to on-demand pricing by loading prepaid credit packs via **Pix** or **Solana USDC**:
+
+| Pack | Credits Included | Repair Balance Value | You Pay (Pix) | You Pay (Solana USDC) | Effective Rate |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Starter** (`--pack starter`) | **30 créditos** | $7.50 USDC | **R$ 15,00** | **$2.73 USDC** | R$ 0,50 / crédito (~66% off on-demand) |
+| **Pro** (`--pack pro`) | **100 créditos** | $25.00 USDC | **R$ 45,00** | **$8.18 USDC** | R$ 0,45 / crédito (Save 10% vs Starter) |
+| **Team** (`--pack team`) | **320 créditos** | $80.00 USDC | **R$ 120,00** | **$21.82 USDC** | R$ 0,375 / crédito (Save 25% vs Starter) |
 
 ---
 
