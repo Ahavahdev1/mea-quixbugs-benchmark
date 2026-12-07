@@ -47,8 +47,11 @@ Beyond micro-surgical operator and boundary repairs (`AST_V4`), MEA now acts as 
 
 You don't need a credit card, crypto wallet, or Pix to test MEA on your machine. Every developer gets **3 free surgical cures** on onboarding.
 
-### 1. Install the official CLI
+**Prerequisites:** Python `3.11+` and `git` installed. (Works on Windows, macOS, and Linux).
+
+### 1. Install the official CLI and `pytest`
 ```bash
+pip install pytest
 pip install git+https://github.com/Ahavahdev1/mea-quixbugs-benchmark.git
 ```
 
@@ -60,7 +63,7 @@ mea config --api-url https://mea-coder-git-sol.onrender.com
 # Claim your 3 free welcome cures (binds an API key to your local machine)
 mea trial
 
-# Check your balance (shows 3 MEA credits)
+# Check your available balance and micro-repair capacity
 mea balance
 ```
 
@@ -172,10 +175,10 @@ options:
 ```
 
 ```bash
-# Generates a Pix QR Code for the 30-credit Starter Pack
+# Generates a Pix QR Code for the Starter Pack
 mea topup --pack starter --pay pix
 
-# Generates a Solana Pay QR Code for the 100-credit Pro Pack
+# Generates a Solana Pay QR Code for the Pro Pack
 mea topup --pack pro --pay solana
 ```
 
@@ -303,7 +306,8 @@ You only pay if MEA proves **100% test pass** in the isolated sandbox:
 | **Large Module** | 301–1,000 lines | $2.50 | R$ 13,75 | 10 créditos |
 | **Monolith** | > 1,000 lines | $5.00 | R$ 27,50 | 20 créditos |
 
-> **Note:** Combined multi-bug repairs (`AST_MULTI`, chaining idiomatic + structural surgeries in a single cycle) scale proportionally to the number of applied cures (e.g., 2 credits / R$ 2,75 for a dual-stage repair on a small module).
+> **Note:** Combined multi-bug repairs (`AST_MULTI`, chaining idiomatic + structural surgeries in a single cycle) scale proportionally to the number of applied cures (e.g., 2 credits / R$ 2,75 for a dual-stage repair on a small module). Prepaid packs via `mea topup` offer bulk rates below on-demand pricing.
+
 ---
 
 ## 🔒 Security & Cryptographic Zero-Trust Guarantees
