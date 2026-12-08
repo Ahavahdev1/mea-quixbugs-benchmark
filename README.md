@@ -11,7 +11,7 @@ Instead of sending your proprietary code to slow, probabilistic cloud LLMs (whic
 
 ---
 
-## ✨ What MEA Does Now (v1.6.0 Capabilities)
+## ✨ What MEA Does Now (v1.7.0 Capabilities)
 
 Beyond micro-surgical operator and boundary repairs (`AST_V4`), MEA now acts as a deterministic **Idiomatic AST Refactoring & Multi-Bug Engine** across both synchronous (`def`) and asynchronous (`async def`) Python codebases:
 
@@ -130,6 +130,9 @@ options:
 
 #### Real Terminal Execution Examples
 ```bash
+# 0. Sovereign 100% Local (Local Ollama)
+mea fix src/billing.py tests/test_billing.py --llm-provider ollama
+
 # 1. Standard Interactive Fix (Prompts for payment if no credits active)
 mea fix src/billing.py tests/test_billing.py
 
@@ -240,7 +243,7 @@ Canonical patch generated (ground-truth 1-character boundary fix, zero hallucina
 
 ## 🥊 Architecture Comparison
 
-| Metric / Capability | Cloud LLM Agents (Devin, Copilot, SWE-Agent) | Classical APR (GenProg / Tarantula) | MEA Micro-Surgeon (v1.6.0) |
+| Metric / Capability | Cloud LLM Agents (Devin, Copilot, SWE-Agent) | Classical APR (GenProg / Tarantula) | MEA Micro-Surgeon (v1.7.0) |
 | :--- | :--- | :--- | :--- |
 | **Fault Localization** | 10s – 45s (Grep / Prompting) | 15 – 45 min (Coverage Matrix) | **1.13 ms** (Q-RAG 1M Resonance) |
 | **Patch Synthesis Time** | 5s – 30s (Token streaming) | Minutes to hours (Genetic search) | **3 ms – 27 ms** (Deterministic AST / Distilled) |
@@ -341,5 +344,6 @@ python run_benchmark.py
 
 * **CLI & Benchmark Tools:** Open Source (MIT)
 * **MEA Sovereign Synthesis Engine & Q-RAG Core:** Proprietary & Patent-Pending.
+
 
 
