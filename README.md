@@ -3,11 +3,11 @@
 [![Engine](https://img.shields.io/badge/Engine-Deterministic%20AST--First-blue.svg)](https://github.com/Ahavahdev1/mea-quixbugs-benchmark)
 [![Core Latency](https://img.shields.io/badge/Core%20AST-%3C%2025ms%20(CPU)-green.svg)](https://github.com/Ahavahdev1/mea-quixbugs-benchmark)
 [![Payments](https://img.shields.io/badge/Settlement-Pix%20EMV%20%2B%20Solana%20USDC-8A2BE2.svg)](https://github.com/Ahavahdev1/mea-quixbugs-benchmark)
-[![Architecture](https://img.shields.io/badge/Architecture-Neuro%20Symbolic%20Cascaded-orange.svg)](https://github.com/Ahavahdev1/mea-quixbugs-benchmark)
+[![Architecture](https://img.shields.io/badge/Architecture-Hybrid%20AST%20%2B%20LLM-orange.svg)](https://github.com/Ahavahdev1/mea-quixbugs-benchmark)
 
-**MEA** is a cascaded, neuro-symbolic program repair and synthesis engine designed for CLI workflows and CI/CD pipelines. It combines static Abstract Syntax Tree (AST) analysis, isolated sandbox test verification (`pytest` and `asyncio` ready), and episodic $O(1)$ engram distillation.
+**MEA** is a cascaded, hybrid (AST-first + optional LLM fallback) program repair and synthesis engine designed for CLI workflows and CI/CD pipelines. It combines static Abstract Syntax Tree (AST) analysis, isolated sandbox test verification (`pytest.raises` and `asyncio` ready), and O(1) cached AST rewrite pattern distillation.
 
-Instead of relying purely on slow, probabilistic cloud LLMs for every routine fix, MEA prioritizes fast, deterministic AST transformations (sub-25ms in core AST/distilled CPU passes) and uses local/cloud LLM fallbacks only when structural pattern matching hits a combinatorial plateau.
+Instead of relying purely on slow, probabilistic cloud LLMs for every routine fix, MEA prioritizes fast, deterministic AST transformations (sub-25ms in core AST/distilled CPU passes) and uses local or BYOK cloud LLM fallbacks only when structural pattern matching hits a combinatorial plateau.
 
 ---
 
@@ -15,20 +15,20 @@ Instead of relying purely on slow, probabilistic cloud LLMs for every routine fi
 
 MEA executes repairs through a strict multi-tier fallback pipeline:
 
-1. **Tier 0 ($O(1)$ Episodic & Distilled Cache):** Checks verified engrams and distilled AST rules. If an identical or structurally compatible pattern (with AST class/function renaming) was previously solved, it applies the fix in **<15 ms (core CPU)** — and still runs differential ambiguity probing against structural AST alternatives.
-2. **Tier 1 (AST Scaffolding & Type-Safe Idiomatic Rewriters):** Derives interface contracts directly from test suites (including `__init__` args/kwargs) and applies safe idiomatic AST fixes: mutable default elimination with automatic `| None` type annotation updates, `.get()`/`setdefault()` for `KeyError`, `list(...)` safe loop mutation, and `async def` support.
+1. **Tier 0 (O(1) Cached & Distilled Rules):** Checks verified AST rewrite patterns and previously solved solutions (with AST class/function renaming). If a compatible pattern matches, it applies the fix in **<15 ms (core CPU)** — and still runs differential ambiguity probing against competing `AST_V4` alternatives.
+2. **Tier 1 (AST Scaffolding & Type-Safe Idiomatic Rewriters):** Derives interface contracts (`NotImplementedError` stubs, including `__init__` args/kwargs) from unit tests to seed Tier 3 or cached matches, and applies safe idiomatic AST fixes: mutable default elimination with automatic `| None` type annotation updates, `.get()`/`setdefault()` for `KeyError`, `list(...)` safe loop mutation, and `async def` support.
 3. **Tier 2 (Combinatorial AST Surgery & Bounded 2-Opt):** Executes prioritized structural mutations (`AST_V4`, including `0 <-> 1` in `Assign` and `0`-boundary comparison checks, prioritizing clean operators over `not`), cascading Hill-Climbing (`AST_MULTI`), and a time-bounded 2-opt plateau solver (`<= 2.5s` / tick-capped infinite-loop protection).
-4. **Tier 3 (Supervised LLM Fallback):** When complex business logic requires generative reasoning, MEA invokes a local (`Ollama`) or BYOK cloud model, seeded with Tier 1 AST scaffolding when targeting stubs, injecting runtime trace context (`sys.settrace`) and enforcing monotonic anti-regression guards.
+4. **Tier 3 (Supervised LLM Fallback):** When novel business logic requires generative reasoning, MEA invokes a local (`Ollama`) or BYOK cloud model, seeded with Tier 1 AST scaffolding when targeting stubs, injecting runtime trace context (`sys.settrace`) and enforcing monotonic anti-regression guards.
 
 ---
 
 ## Key Engineering Guarantees
 
 * **Monotonic Anti-Regression Guard:** No candidate patch is accepted if it breaks tests that were previously passing. The test suite acts as an immutable oracle.
-* **Surgical Style & Type Preservation:** Mutates strictly the target AST node lines, preserving inline `# comments`, docstrings, quotes, and blank lines byte-for-byte — while automatically updating mutable-default type hints (`list[str]` → `list[str] | None`) so `mypy` and `pyright` stay green.
-* **Active Differential Specification Probing:** Even when `DISTILLED` resolves in $O(1)$, MEA evaluates competing `AST_V4` candidates and probes boundary inputs (catching both value mismatches and exception-vs-return divergences), warning you with a copy-pasteable `assert` whenever your test suite is under-specified.
+* **Surgical Style & Type Preservation:** Mutates strictly the target AST node lines, preserving inline `# comments`, docstrings, quotes, and blank lines byte-for-byte — while automatically updating mutable-default type hints (`list[str]` -> `list[str] | None`) so `mypy` and `pyright` stay green.
+* **Active Differential Specification Probing:** Even when `DISTILLED` resolves in O(1), MEA evaluates competing `AST_V4` candidates and probes boundary inputs (catching both value mismatches and exception-vs-return divergences), warning you with a copy-pasteable `assert` whenever your test suite is under-specified.
 * **Cryptographic Commitment (HTTP 402):** Employs a SHA-256 Commit-and-Reveal protocol (`C = SHA-256(diff || salt)`) to mask the patch prior to settlement and verify integrity client-side before touching disk.
-* **Isolated Sandbox Execution (`pytest` & `asyncio` Ready):** Candidate code runs inside sandboxed worker subprocesses (`bwrap` on supported Linux hosts; `native_subprocess` with `sys.addaudithook`, 300k-tick infinite-loop cutoff, and ephemeral loopback `socketpair`-only allowance for `asyncio` while blocking all external and local-service network calls).
+* **Isolated Sandbox Execution (`pytest.raises` & `asyncio` Ready):** Candidate code runs inside sandboxed worker subprocesses (`bwrap` on supported Linux hosts; `native_subprocess` with `sys.addaudithook`, 300k-tick infinite-loop cutoff, and ephemeral loopback `socketpair`-only allowance for `asyncio` while blocking all external and local-service network calls).
 
 ---
 
@@ -86,7 +86,7 @@ positional arguments:
 
 ### Real Terminal Execution Examples
 ```bash
-# 0. Sovereign Local Ollama Fallback (Zero-LLM AST on API -> local localhost:11434 if needed)
+# 0. Local Ollama Fallback (AST-only on API -> local localhost:11434 if needed)
 mea fix src/billing.py tests/test_billing.py --llm-provider ollama
 
 # 1. Bring Your Own Key (BYOK) - Ephemeral Cloud Run (never persisted to disk/DB)
@@ -101,24 +101,25 @@ mea fix src/billing.py tests/test_billing.py --pay pix
 # 4. On-Demand Solana USDC
 mea fix src/billing.py tests/test_billing.py --pay solana
 ```
+
 ---
 
 ## Real Benchmark Execution: MIT QuixBugs
 
-We stress-tested MEA on the official MIT/UMass QuixBugs benchmark (50 algorithms):
+We benchmarked MEA on the official MIT/UMass QuixBugs suite (50 Python algorithms):
 
 ```text
 Blind Fault Localization & Single-Hunk Repair (find_first_in_sorted.py)
 ===================================================================
 1. Full Repo Ingestion (50 algorithms in Numba CSR):  432.73 ms
-2. Blind Fault Localization (Q-RAG 1M Resonance):       1.13 ms
+2. Blind Fault Localization (Q-RAG structural index):     1.13 ms
 3. Deterministic AST Surgery & Sandbox Verification:   27.52 ms
 -------------------------------------------------------------------
-⚡ TOTAL OPERATIONAL CYCLE TIME:                        28.65 ms!
+TOTAL OPERATIONAL CYCLE TIME:                          28.65 ms
 ===================================================================
 ```
 
-> *Note:* Sub-30ms timings above reflect core CPU AST/distilled surgery. Full remote HTTP runs on Render also depend on network RTT, cold `import pytest` overhead (~0.5s–2s), and bounded multi-bug 2-opt search (`<= 2.5s`).
+> *Note:* Sub-30ms timings above reflect core CPU AST/cache passes. Full remote HTTP runs on Render also include network RTT, cold `import pytest` overhead (~0.5s–2s), and bounded multi-bug 2-opt search (`<= 2.5s`).
 
 ---
 
@@ -126,13 +127,13 @@ Blind Fault Localization & Single-Hunk Repair (find_first_in_sorted.py)
 
 | Metric / Capability | Cloud LLM Agents | Classical APR | MEA Micro-Surgeon (v1.8.0) |
 |---|---|---|---|
-| **Fault Localization** | 10s – 45s (Grep) | 15 – 45 min | **1.13 ms** (Q-RAG 1M + `sys.settrace` Spy) |
-| **Patch Synthesis** | 5s – 30s (LLM) | Minutes/Hours | **3 ms – 27 ms** (Core AST / Distilled) · **≤ 2.5s** (Bounded 2-Opt) |
-| **Synthesis Strategy** | Probabilistic | Genetic Search | **Contract-Driven AST** (`__init__` args/kwargs) + Supervised LLM |
+| **Fault Localization** | 10s – 45s (Grep) | 15 – 45 min | **1.13 ms** (Q-RAG structural index + `sys.settrace`) |
+| **Patch Synthesis** | 5s – 30s (LLM) | Minutes/Hours | **3 ms – 27 ms** (Core AST / Cache) · **<= 2.5s** (Bounded 2-Opt) |
+| **Synthesis Strategy** | Probabilistic | Genetic Search | **AST Contract Scaffolding** (`__init__` args/kwargs) + Supervised LLM |
 | **Style & Type Safety** | Strips comments / breaks types | Messy Diffs | **Surgical AST Line-Matching** + Auto `\| None` Type Hints |
-| **Specification Probing** | Accepts weak test suites | Unsupported | **Differential Boundary Sonda** (value & exception-vs-return) |
-| **Sandbox Runtime** | Full container / slow | Slow / custom | **`pytest` + `asyncio` Ready** (300k-tick cap & audit hook) |
-| **Recurrence Handling** | $O(\text{Tokens})$ | $O(\text{Search})$ | **$O(1)$ Episodic Engrams & Distilled Rules** |
+| **Specification Probing** | Accepts weak test suites | Unsupported | **Differential Boundary Probe** (value & exception-vs-return) |
+| **Sandbox Runtime** | Full container / slow | Slow / custom | **`pytest.raises` + `asyncio` Ready** (300k-tick cap & audit hook) |
+| **Recurrence Handling** | `O(Tokens)` | `O(Search)` | **`O(1)` Cached AST Rewrite Rules** |
 
 ---
 
@@ -167,6 +168,7 @@ jobs:
           MEA_API_KEY: ${{ secrets.MEA_API_KEY }}
           MEA_AUTO_UNLOCK: "1"
 ```
+
 ---
 
 ## Transparent Pricing & Credit Packs
@@ -198,5 +200,4 @@ Save up to **75%** compared to on-demand Micro-Fix pricing via Pix or Solana USD
 * **Dual-Rail Anti-Replay Vault:** Solana `tx_signature` and Mercado Pago Pix `order_id` settlements are enforced with atomic uniqueness constraints in `used_txs` (`ON CONFLICT DO NOTHING RETURNING` in PostgreSQL / `BEGIN IMMEDIATE` in SQLite WAL).
 * **Hardened Worker Isolation:** Untrusted code executes inside isolated subprocesses (`bwrap --unshare-all --unshare-net` on supported Linux hosts; `native_subprocess` with `sys.addaudithook` path/process/socket guards, 300k-tick infinite-loop cutoff, and ephemeral `127.0.0.1` `socketpair`-only allowance for `asyncio`).
 * **Ephemeral BYOK & Fair-Use Protection:** Dynamic `--llm-key` credentials live strictly in memory during the request and are never persisted to disk or database. `/diagnose` is guarded by a sliding-window rate limiter (`6 req/min` on production) and a `4`-slot concurrency semaphore with `HTTP 429 Retry-After` feedback, while `/reveal-with-credits` does not consume diagnosis quota.
-* **License:** CLI & Benchmark Tools are Open Source (**MIT**) | **MEA Core Synthesis Engine & Q-RAG Core:** Proprietary Architecture © 2026 Bruno Loureiro Desidera. All rights reserved.
-
+* **License:** CLI & Benchmark Tools are Open Source (**MIT**) | **MEA Core Synthesis Engine:** Proprietary Architecture © 2026 Bruno Loureiro Desidera. All rights reserved.
