@@ -14,7 +14,7 @@ Instead of sending your proprietary code to slow, probabilistic cloud LLMs (whic
 
 ## ✨ What MEA Does Now (v1.8.0 Capabilities)
 
-Beyond micro-surgical operator repair (AST_V4) and idiomatic rewrites (AST_IDIOMATIC), MEA v1.8.0 introduces **Runtime Spying**, **Surgical Style Preservation**, **Autonomous Synthesis**, and **Differential Ambiguity Probing**:
+Beyond micro-surgical operator repair (`AST_V4`) and idiomatic rewrites (`AST_IDIOMATIC`), MEA v1.8.0 introduces **Runtime Spying**, **Surgical Style Preservation**, **Autonomous Synthesis**, and **Differential Ambiguity Probing**:
 
 ### 1. Contract-Driven Autonomous Synthesis & O(1) Distillation
 * **Zero-LLM AST Scaffolding:** Given failing unit tests, MEA inspects test ASTs to discover expected classes, methods, and attributes (`self.count = 0`), synthesizing clean interface contracts automatically.
@@ -28,15 +28,18 @@ Beyond micro-surgical operator repair (AST_V4) and idiomatic rewrites (AST_IDIOM
 
 ### 4. Active Specification Probing
 * When multiple candidate patches pass a weak test suite, MEA triggers differential boundary probing and warns the developer with a copy-pasteable assertion:
-  ```python
-  # MEA Specification Audit Alert:
-  assert aprovar(18) == <EXPECTED_VALUE>
-5. Idiomatic AST Rewriters (AST_IDIOMATIC) & Cascading 2-Opt (AST_MULTI)
-Mutable Defaults Elimination: Replaces def f(x=[]) or async def f(cache={}) with None guard clauses.
-KeyError Prevention: Rewrites d[k] += v to d.get(k, 0) + v and .append() to d.setdefault(k, []).append().
-Safe Loop Mutation: Automatically wraps mutated iterables in list(d) to prevent RuntimeError: dictionary changed size during iteration.
-2-Opt Plateau Solver: Resolves coupled bugs trapped in a 0/N fitness plateau deterministically without neural models.
-Diff
+```python
+# MEA Specification Audit Alert:
+assert aprovar(18) == <EXPECTED_VALUE>
+```
+
+### 5. Idiomatic AST Rewriters (AST_IDIOMATIC) & Cascading 2-Opt (AST_MULTI)
+* **Mutable Defaults Elimination:** Replaces `def f(x=[])` or `async def f(cache={})` with `None` guard clauses.
+* **KeyError Prevention:** Rewrites `d[k] += v` to `d.get(k, 0) + v` and `.append()` to `d.setdefault(k, []).append()`.
+* **Safe Loop Mutation:** Automatically wraps mutated iterables in `list(d)` to prevent `RuntimeError: dictionary changed size during iteration`.
+* **2-Opt Plateau Solver:** Resolves coupled bugs trapped in a 0/N fitness plateau deterministically without neural models.
+
+```diff
 --- original.py
 +++ fixed.py
 @@ -10,7 +10,7 @@
@@ -48,15 +51,24 @@ Diff
                  raise RuntimeError("Limite atingido")
              rid = f"resource_{self._next_id}"
              self._next_id += 1
-🎁 Quickstart: 3 Free Credits in 10 Seconds (Try Without Paying)
+```
+
+---
+
+## 🎁 Quickstart: 3 Free Credits in 10 Seconds (Try Without Paying)
+
 You don't need a credit card, crypto wallet, or Pix to test MEA on your machine. Every developer gets 3 free surgical cures on onboarding.
+
 Prerequisites: Python 3.11+ and git installed. (Works on Windows, macOS, and Linux).
-1. Install CLI and pytest
-Bash
+
+### 1. Install CLI and pytest
+```bash
 pip install pytest
 pip install git+https://github.com/Ahavahdev1/mea-quixbugs-benchmark.git
-2. Configure the production endpoint & claim your 3 free credits
-Bash
+```
+
+### 2. Configure the production endpoint & claim your 3 free credits
+```bash
 # Point to the official production cluster
 mea config --api-url https://mea-coder-git-sol.onrender.com
 
@@ -65,16 +77,23 @@ mea trial
 
 # Check your available balance and capacity
 mea balance
-3. Repair any Python module with failing tests
-Bash
+```
+
+### 3. Repair any Python module with failing tests
+```bash
 mea fix path/to/broken_module.py path/to/test_module.py
-MEA runs your local pytest to verify the failure.
-Resolves sibling dependencies automatically via local AST analysis (extra_files).
-Synthesizes and proves the patch in the cloud sandbox (<20 ms on single-hunk / distilled fixes).
-Debits credits automatically and applies the cryptographically verified patch.
-Creates a safety .mea.bak and re-runs pytest locally to confirm the fix.
-💻 Complete CLI Reference & Command Manual (mea --help)
-Text
+```
+* MEA runs your local pytest to verify the failure.
+* Resolves sibling dependencies automatically via local AST analysis (`extra_files`).
+* Synthesizes and proves the patch in the cloud sandbox (<20 ms on single-hunk / distilled fixes).
+* Debits credits automatically and applies the cryptographically verified patch.
+* Creates a safety `.mea.bak` and re-runs pytest locally to confirm the fix.
+
+---
+
+## 💻 Complete CLI Reference & Command Manual (mea --help)
+
+```text
 $ mea --help
 usage: mea [-h] {fix,trial,topup,balance,login,config} ...
 
@@ -86,8 +105,10 @@ positional arguments:
     balance             Consulta saldo atual da sua MEA_API_KEY
     login               Salva uma MEA_API_KEY localmente em ~/.mea/config.json
     config              Configura URL padrao da API MEA
-Real Terminal Execution Examples
-Bash
+```
+
+### Real Terminal Execution Examples
+```bash
 # 0. Sovereign 100% Local (Local Ollama)
 mea fix src/billing.py tests/test_billing.py --llm-provider ollama
 
@@ -105,9 +126,14 @@ mea fix src/billing.py tests/test_billing.py --pay pix
 
 # 5. Explicit Solana on-demand fix
 mea fix src/billing.py tests/test_billing.py --pay solana
-🧠 Real Benchmark Execution: MIT QuixBugs
+```
+---
+
+## 🧠 Real Benchmark Execution: MIT QuixBugs
+
 We stress-tested MEA on the official MIT/UMass QuixBugs benchmark (50 open-source Python algorithms):
-Text
+
+```text
 Blind Fault Localization & Single-Hunk Repair (find_first_in_sorted.py)
 ===================================================================
 1. Full Repo Ingestion (50 algorithms in Numba CSR):  432.73 ms
@@ -116,21 +142,32 @@ Blind Fault Localization & Single-Hunk Repair (find_first_in_sorted.py)
 -------------------------------------------------------------------
 ⚡ TOTAL OPERATIONAL CYCLE TIME:                        28.65 ms!
 ===================================================================
-🥊 Architecture Comparison
-Metric / CapabilityCloud LLM Agents (Devin, Copilot, SWE-Agent)Classical APR (GenProg / Tarantula)MEA Micro-Surgeon (v1.8.0)
-Fault Localization10s – 45s (Grep / Prompting)15 – 45 min (Coverage Matrix)1.13 ms (Q-RAG 1M Resonance)
-Patch Synthesis Time5s – 30s (Token streaming)Minutes to hours (Genetic search)3 ms – 27 ms (Deterministic AST / Distilled)
-Total Cycle Latency20s – 60sHours< 30 ms (Single-bug / Distilled)
-Autonomous SynthesisUnconstrained hallucination riskUnsupportedContract-Driven AST Scaffolding + Sandbox Verification
-Style & Comment PreservationRewrites whole file, strips commentsMessy diffsSurgical AST line-matching (Preserves # comments & quotes)
-Specification ProbingBlindly accepts weak test suitesUnsupportedDifferential Boundary Sonda (suggested_assert)
-Idiomatic & Async RepairsProbabilistic (risk of API drift)UnsupportedMutable defaults, .get(), .setdefault(), safe loop mutation, closures, async def
-Plateau & Multi-BugRe-prompts tokensSlow genetic crossoverHill-Climbing Cascade + 2-Opt Pairwise Search
-Recurrence ComplexityAlways O(Tokens) (re-pays every run)Always O(Search)Collapses to O(1) (Episodic Memory Engrams)
-Monetization ProtocolMonthly SaaS ($20–$500/mo)Unmonetized / AcademicHTTP 402 + Pix / Solana Pay On-Demand
-🤖 GitHub Actions Setup (CI/CD Auto-Repair)
-Add automated repair to your Pull Requests in .github/workflows/mea-repair.yml:
-Yaml
+```
+
+---
+
+## 🥊 Architectural Comparison
+
+| Metric / Capability | Cloud LLM Agents (Devin, Copilot, SWE-Agent) | Classical APR (GenProg / Tarantula) | MEA Micro-Surgeon (v1.8.0) |
+|---|---|---|---|
+| **Fault Localization** | 10s – 45s (Grep / Prompting) | 15 – 45 min (Coverage Matrix) | **1.13 ms** (Q-RAG 1M Resonance) |
+| **Patch Synthesis Time** | 5s – 30s (Token streaming) | Minutes to hours (Genetic search) | **3 ms – 27 ms** (Deterministic AST / Distilled) |
+| **Total Cycle Latency** | 20s – 60s | Hours | **< 30 ms** (Single-bug / Distilled) |
+| **Autonomous Synthesis** | Unconstrained hallucination risk | Unsupported | **Contract-Driven AST Scaffolding + Sandbox Verification** |
+| **Style & Comment Preservation** | Rewrites whole file, strips comments | Messy diffs | **Surgical AST line-matching (Preserves `# comments` & quotes)** |
+| **Specification Probing** | Blindly accepts weak test suites | Unsupported | **Differential Boundary Sonda (`suggested_assert`)** |
+| **Idiomatic & Async Repairs** | Probabilistic (risk of API drift) | Unsupported | Mutable defaults, `.get()`, `.setdefault()`, safe loop mutation, closures, `async def` |
+| **Plateau & Multi-Bug** | Re-prompts tokens | Slow genetic crossover | **Hill-Climbing Cascade + 2-Opt Pairwise Search** |
+| **Recurrence Complexity** | Always O(Tokens) (re-pays every run) | Always O(Search) | **Collapses to O(1)** (Episodic Memory Engrams) |
+| **Monetization Protocol** | Monthly SaaS ($20–$500/mo) | Unmonetized / Academic | **HTTP 402 + Pix / Solana Pay On-Demand** |
+
+---
+
+## 🤖 GitHub Actions Setup (CI/CD Auto-Repair)
+
+Add automated repair to your Pull Requests in `.github/workflows/mea-repair.yml`:
+
+```yaml
 name: MEA Auto-Repair
 on: [pull_request]
 
@@ -158,32 +195,43 @@ jobs:
         env:
           MEA_API_KEY: ${{ secrets.MEA_API_KEY }}
           MEA_AUTO_UNLOCK: "1"
-💳 Transparent Pricing & Credit Packs
-Pay-Per-Cure (HTTP 402 On-Demand)
-You only pay if MEA proves 100% test pass in the isolated sandbox (1 credit = $0.25 USDC):
-TierScope CriteriaPrice (USDC)Pix (Ref. Câmbio)Credits Cost
-Micro-Fix<= 80 lines, single file$0.25R$ 1,501 crédito
-Multi-Bug / MediumCombined AST_MULTI cascade or 81–300 lines$0.50 – $1.00R
-2
-,
-75
-–
-R
-2,75–R
- 5,502 – 4 créditos
-Large Module301–1,000 lines$2.50R$ 13,7510 créditos
-Monolith> 1,000 lines$5.00R$ 27,5020 créditos
-Prepaid Credit Packs (mea topup)
+```
+
+---
+
+## 💳 Transparent Pricing & Credit Packs
+
+### Pay-Per-Cure (HTTP 402 On-Demand)
+*You only pay if MEA proves 100% test pass in the isolated sandbox (1 credit = $0.25 USDC):*
+
+| Tier | Scope Criteria | Price (USDC) | Pix (Ref. Câmbio) | Credits Cost |
+|---|---|---|---|---|
+| **Micro-Fix** | <= 80 lines, single file | `$0.25` | R$ 1,50 | 1 crédito |
+| **Multi-Bug / Medium** | Combined AST_MULTI cascade or 81–300 lines | `$0.50` – `$1.00` | R$ 2,75 – R$ 5,50 | 2 – 4 créditos |
+| **Large Module** | 301–1,000 lines | `$2.50` | R$ 13,75 | 10 créditos |
+| **Monolith** | > 1,000 lines | `$5.00` | R$ 27,50 | 20 créditos |
+
+### Prepaid Credit Packs (mea topup)
 Save up to 75% compared to on-demand pricing by loading prepaid credit packs via Pix or Solana USDC:
-PackCredits IncludedRepair Balance ValueYou Pay (Pix)You Pay (Solana USDC)Effective Rate
-Starter (--pack starter)30 créditos$7.50 USDCR$ 15,00$2.73 USDCR$ 0,50 / crédito (~66% off)
-Pro (--pack pro)100 créditos$25.00 USDCR$ 45,00$8.18 USDCR$ 0,45 / crédito (Save 10% vs Starter)
-Team (--pack team)320 créditos$80.00 USDCR$ 120,00$21.82 USDCR$ 0,375 / crédito (Save 25% vs Starter)
-🔒 Security & Cryptographic Zero-Trust Guarantees
-Commit-and-Reveal Protocol: The engine returns commitment C = SHA-256(diff || salt) under HTTP 402. The patch is only revealed after settlement, and the client locally recomputes the hash before writing to disk.
-Dual-Rail Anti-Replay Vault: Both Solana tx_signature transactions and Mercado Pago Pix orders are recorded with atomic uniqueness constraints in PostgreSQL / SQLite WAL (BEGIN IMMEDIATE), ensuring zero duplicate claims.
-Hardened Isolation Worker: Untrusted user code executes in stripped subprocesses wrapped with Bubblewrap (--unshare-all, --unshare-net, read-only mounts, RAM/CPU cgroups).
-Fair Use & Stability Defense: Guarded by a sliding window rate limiter (6 req/min per account/IP) and an internal concurrency semaphore limiting parallel AST surgeries to 4 concurrent slots with clean HTTP 429 Retry-After feedback.
-📄 License & Intellectual Property
-CLI & Benchmark Tools: Open Source (MIT)
-MEA Sovereign Synthesis Engine & Q-RAG Core: Proprietary & Sovereign Architecture © 2026 Bruno Loureiro Desidera. All rights reserved.
+
+| Pack | Credits Included | Repair Balance Value | You Pay (Pix) | You Pay (Solana USDC) | Effective Rate |
+|---|---|---|---|---|---|
+| **Starter** (`--pack starter`) | 30 créditos | `$7.50` USDC | R$ 15,00 | `$2.73` USDC | R$ 0,50 / crédito (~66% off) |
+| **Pro** (`--pack pro`) | 100 créditos | `$25.00` USDC | R$ 45,00 | `$8.18` USDC | R$ 0,45 / crédito (Save 10% vs Starter) |
+| **Team** (`--pack team`) | 320 créditos | `$80.00` USDC | R$ 120,00 | `$21.82` USDC | R$ 0,375 / crédito (Save 25% vs Starter) |
+
+---
+
+## 🔒 Security & Cryptographic Zero-Trust Guarantees
+
+* **Commit-and-Reveal Protocol:** The engine returns commitment C = SHA-256(diff || salt) under HTTP 402. The patch is only revealed after settlement, and the client locally recomputes the hash before writing to disk.
+* **Dual-Rail Anti-Replay Vault:** Both Solana `tx_signature` transactions and Mercado Pago Pix orders are recorded with atomic uniqueness constraints in PostgreSQL / SQLite WAL (`BEGIN IMMEDIATE`), ensuring zero duplicate claims.
+* **Hardened Isolation Worker:** Untrusted user code executes in stripped subprocesses wrapped with Bubblewrap (`--unshare-all`, `--unshare-net`, read-only mounts, RAM/CPU cgroups).
+* **Fair Use & Stability Defense:** Guarded by a sliding window rate limiter (6 req/min per account/IP) and an internal concurrency semaphore limiting parallel AST surgeries to 4 concurrent slots with clean HTTP 429 Retry-After feedback.
+
+---
+
+## 📄 License & Intellectual Property
+
+* **CLI & Benchmark Tools:** Open Source (MIT)
+* **MEA Sovereign Synthesis Engine & Q-RAG Core:** Proprietary & Sovereign Architecture © 2026 Bruno Loureiro Desidera. All rights reserved.
