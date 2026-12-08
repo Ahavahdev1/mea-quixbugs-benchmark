@@ -1,4 +1,4 @@
-# MEA Micro-Surgeon — Autonomous Zero-LLM Program Repair (v1.6.0)
+﻿# MEA Micro-Surgeon — AST-First Autonomous Program Repair (v1.7.0)
 
 ![Status](https://img.shields.io/badge/API-Live%20on%20Render-brightgreen)
 ![Latency](https://img.shields.io/badge/Core%20Latency-%3C20ms-blue)
@@ -89,7 +89,7 @@ The CLI binary `mea` exposes subcommands for repairing, billing, balance verific
 $ mea --help
 usage: mea [-h] {fix,trial,topup,balance,login,config} ...
 
-MEA Micro-Surgeon CLI (Zero-LLM Auto-Repair)
+MEA Micro-Surgeon CLI (AST-First & Sovereign Fallback)
 
 positional arguments:
   {fix,trial,topup,balance,login,config}
@@ -112,7 +112,7 @@ $ mea fix --help
 usage: mea fix [-h] [--pay {auto,credits,trial,pix,solana}] [--yes]
                [--no-backup] [--no-pytest] [--api-url API_URL]
                [--api-key API_KEY]
-               target_file test_file
+               [--llm-provider {ollama,gemini,groq,deepseek,ast}] target_file test_file
 
 positional arguments:
   target_file           Caminho do arquivo Python com bug
@@ -341,3 +341,5 @@ python run_benchmark.py
 
 * **CLI & Benchmark Tools:** Open Source (MIT)
 * **MEA Sovereign Synthesis Engine & Q-RAG Core:** Proprietary & Patent-Pending.
+
+
