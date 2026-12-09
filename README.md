@@ -106,12 +106,12 @@ mea fix src/billing.py tests/test_billing.py --pay solana
 
 ## Real Benchmark Execution: MIT QuixBugs
 
-We benchmarked MEA on the official MIT/UMass QuixBugs suite (50 Python algorithms):
+We benchmarked MEA on the official MIT/UMass QuixBugs suite (40 Python algorithms):
 
 ```text
 Blind Fault Localization & Single-Hunk Repair (find_first_in_sorted.py)
 ===================================================================
-1. Full Repo Ingestion (50 algorithms in Numba CSR):  432.73 ms
+1. Full Repo Ingestion (40 algorithms in Numba CSR):  432.73 ms
 2. Blind Fault Localization (Q-RAG structural index):     1.13 ms
 3. Deterministic AST Surgery & Sandbox Verification:   27.52 ms
 -------------------------------------------------------------------
